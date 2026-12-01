@@ -50,9 +50,16 @@ device.
 - **Settings**: flip board, mute, recompute, share; live engine, best moves,
   engine depth, animations, threat arrows; board themes, piece sets, quality
   names (Fun / Common / Custom with rename).
-- **Several players on one device**: once a second player has opened their
-  games, a switch key next to the theme toggle lists the players saved on that
-  device; a review always takes the side of the saved player in the game.
+- **Who's playing?**: the app opens on a screen with its two players
+  (Homere25 and phneutree, listed in `src/lib/players.ts`). Picking one opens
+  their games and makes them the active player; day streaks (and, later,
+  lessons) are kept per player. The medal in the phone top bar and the switch
+  key in the sidebar bring the screen back, "Someone else" leads to the usual
+  home page, and Settings → Game turns the screen off. Browsing another
+  player's games never changes the active player, and a review always takes
+  the side of whichever of the two is in the game.
+- **Phone app**: open the site in Safari, then Share → Add to Home Screen. It
+  gets the Pawnsight icon and opens full screen on the players screen.
 - Analysis board, day streak, dark and light themes, phone layout, keyboard
   navigation (arrows, Home/End, `f` to flip).
 
