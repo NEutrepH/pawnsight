@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import type { GameRecord } from '../lib/types'
 import { analysisSummary, recentGames, saveGame, type AnalysisSummary } from '../lib/db'
 import { gameFromPgn, parsePgn } from '../lib/chess'
@@ -8,6 +8,7 @@ import { CoachAvatar } from '../components/CoachAvatar'
 import { ConnectForm, moveCount, openingFromPgn } from './GamesPage'
 import { MiniBoard } from '../components/MiniBoard'
 import { APP_NAME } from '../components/Shell'
+import { gamesUrl } from '../lib/store'
 
 function GameCard({ g, sum }: { g: GameRecord; sum?: AnalysisSummary }) {
   const plies = parsePgn(g.pgn).plies
@@ -64,8 +65,16 @@ export function PgnImport() {
 }
 
 export function HomePage() {
+  const navigate = useNavigate()
+  const [params] = useSearchParams()
+  // short share link: /?username=<name>[&site=lichess] opens that player's games
+  const shared = params.get('username')?.trim()
+  const sharedSite = params.get('site') === 'lichess' ? 'lichess' : 'chesscom'
   const [recent, setRecent] = useState<GameRecord[]>([])
   const [sums, setSums] = useState<Record<string, AnalysisSummary | undefined>>({})
+  useEffect(() => {
+    if (shared) navigate(gamesUrl({ site: sharedSite, username: shared }), { replace: true })
+  }, [shared, sharedSite, navigate])
   useEffect(() => {
     document.title = `${APP_NAME} – Free Chess Game Review`
     ;(async () => {
@@ -77,6 +86,7 @@ export function HomePage() {
     })()
   }, [])
   const demo = demoGame()
+  if (shared) return null
   return (
     <div className="page">
       <div className="page-inner">

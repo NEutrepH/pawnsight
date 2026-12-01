@@ -28,7 +28,7 @@ to the `gh-pages` branch (GitHub Pages serves it within a minute). A copy of
 `/pawnsight/games/<id>?move=61` open the right page.
 
 To send someone straight to their games, share
-`https://neutreph.github.io/pawnsight/games?username=<their chess.com name>`
+`https://neutreph.github.io/pawnsight/?username=<their chess.com name>`
 (add `&site=lichess` for lichess). Their username is then remembered on their
 device.
 
