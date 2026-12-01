@@ -1,0 +1,85 @@
+# Pawnsight
+
+Free chess game review that runs entirely in the browser, rebuilt after the
+game-review page of chessigma.com: same layout, same three tabs (Report,
+Analysis, Insights), same 3D "key" buttons, same move classifications and the
+same coach-style comments. Brand, logo, mascot and icon artwork are original to
+this project.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173 (or the port Vite prints).
+
+The game from the reference page is built in, at the same path:
+http://localhost:5173/games/a51cc9d2-f30f-4a59-a6a5-ba948f5a1128?move=61
+
+## Online
+
+https://neutreph.github.io/pawnsight/
+
+`npm run deploy` builds the site for the `/pawnsight/` path and pushes `dist/`
+to the `gh-pages` branch (GitHub Pages serves it within a minute). A copy of
+`index.html` is published as `404.html` so deep links such as
+`/pawnsight/games/<id>?move=61` open the right page.
+
+To send someone straight to their games, share
+`https://neutreph.github.io/pawnsight/games?username=<their chess.com name>`
+(add `&site=lichess` for lichess). Their username is then remembered on their
+device.
+
+## What it does
+
+- **Import games** from chess.com or lichess by username, or paste any PGN.
+- **Full-game analysis** with Stockfish 19 (WebAssembly, single thread) at depth 16,
+  about 30 seconds for a 30-move game. Results are cached in IndexedDB.
+- **Report tab**: coach summary, evaluation graph with key moments, accuracy,
+  move classifications (Sigma, Awesome, Best, Nice, Ok, Theoretical, Strange,
+  Bad, Miss, Clown), game rating, 8 principles with win-chance cost, category
+  ratings (Openings / Tactics / Conversion), "Start review" and
+  "Learn from your mistakes".
+- **Analysis tab**: coach comment for every move, best-move button, live engine
+  (depth 20/25/30, 3 lines), clickable lines, best-move and threat arrows,
+  free play on the board with a dashed "branch" strip.
+- **Insights tab**: tactics found and missed, where you stand vs your rating
+  band, accuracy per move, time per move.
+- **Settings**: flip board, mute, recompute, share; live engine, best moves,
+  engine depth, animations, threat arrows; board themes, piece sets, quality
+  names (Fun / Common / Custom with rename).
+- **Several players on one device**: once a second player has opened their
+  games, a switch key next to the theme toggle lists the players saved on that
+  device; a review always takes the side of the saved player in the game.
+- Analysis board, day streak, dark and light themes, phone layout, keyboard
+  navigation (arrows, Home/End, `f` to flip).
+
+## How the numbers are computed
+
+- Win chance from centipawns: `50 + 50 * (2 / (1 + exp(-0.00368208 * cp)) - 1)`.
+- Move accuracy: `103.17 * exp(-0.0435 * winLoss) - 3.17 (+1)`, per move.
+- Game accuracy: average of a blended (volatility-weighted + plain) mean and a
+  harmonic mean floored at 10. On the reference game this gives 59.9 / 56.1
+  where chessigma shows 62.9 / 55.0.
+- Classifications use the win-chance loss (Best = engine move, Nice ≤ 2, Ok ≤ 5,
+  Strange ≤ 10, Bad ≤ 20, Clown > 20), plus Awesome (only move / mate),
+  Sigma (sound sacrifice), Miss (failed to punish the opponent's mistake) and
+  Theoretical (opening book).
+
+## Credits and licenses
+
+- [Stockfish.js](https://github.com/nmrugg/stockfish.js) – GPL-3.0
+- [cm-chessboard](https://github.com/shaack/cm-chessboard) – MIT; "Staunty" pieces by
+  sadsnake1, CC BY-NC-SA 4.0; standard pieces CC BY-SA 3.0
+- [chess.js](https://github.com/jhlywa/chess.js) – BSD-2-Clause
+- Opening names: [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) – CC0
+- Fonts: Onest, Syne, Spline Sans Mono (Google Fonts, OFL)
+
+Because the Stockfish build is GPL-3.0 and the Staunty pieces are
+non-commercial, keep the source public if you publish the site and don't sell it.
+
+`tools/build-openings.mjs` rebuilds `public/data/openings.json` from the lichess
+TSV files; `tools/copy-vendor.mjs` copies the engine and board assets into
+`public/vendor` (runs on `npm install`).
