@@ -11,6 +11,7 @@ import { deleteAnalysis, loadAnalysis, loadGame, saveAnalysis, saveGame, saveSum
 import { DEMO_ID, demoGame } from '../lib/demo'
 import { retryMove } from '../lib/retry'
 import { useLiveEngine } from '../lib/useLiveEngine'
+import { PROFILES } from '../lib/players'
 import { Board, type BoardArrow } from '../components/Board'
 import { EvalBar, MoveStrip, PlayersBar, useBoardSize } from '../components/BoardColumn'
 import { ReportTab } from '../components/review/ReportTab'
@@ -130,7 +131,7 @@ export function GameReviewPage() {
 
   useEffect(() => setHint(false), [retry?.i, retry?.status])
 
-  const you = game ? youColor(game, settings.account, settings.recentAccounts) : 'w'
+  const you = game ? youColor(game, settings.account, [...PROFILES.map((p) => p.account), ...settings.recentAccounts]) : 'w'
   const orientation: Color = (you === 'b') !== st.flipped ? 'b' : 'w'
   const fen = currentFen(st)
 

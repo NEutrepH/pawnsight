@@ -410,6 +410,27 @@
   color: var(--inkDim);
 }
 
+/* phone top bar: who is playing */
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.player-badge {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.player-badge:focus-visible {
+  outline: 2px solid var(--amberHi);
+  outline-offset: 2px;
+}
+.player-item[data-active='1'] .medal {
+  box-shadow:
+    0 0 0 2px var(--panelHi),
+    0 0 0 3.5px var(--amber);
+}
+
 /* collapsed rail */
 .shell[data-collapsed='1'] .nav-logo-word,
 .shell[data-collapsed='1'] .nav-key-label,

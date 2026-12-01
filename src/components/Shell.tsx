@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { gamesUrl, samePlayer, streakCount, todayIso, useSettings, type Account } from '../lib/store'
+import { gamesUrl, samePlayer, streakCount, todayIso, useSettings, useStreakDays, type Account } from '../lib/store'
+import { PROFILES, choosePlayer, profileOf } from '../lib/players'
+import { PlayerMedal } from './PlayerMedal'
 import { recentGames } from '../lib/db'
 import { ChevronRight, ChevronsLeft, Fire, Moon, Sun, User, Users } from './Icons'
 import { ObjBoard, ObjHome, ObjReport, ObjTools, ObjTrain } from './Icons'
@@ -20,7 +22,7 @@ export function Logo() {
 }
 
 function StreakWidget() {
-  const days = useSettings((s) => s.streakDays)
+  const days = useStreakDays()
   const n = streakCount(days)
   const today = new Date()
   const monday = new Date(today)
@@ -61,8 +63,8 @@ function StreakWidget() {
 /** Quick switch between the players who used the site on this device (shown from the second one on). */
 function PlayerSwitch() {
   const account = useSettings((s) => s.account)
-  const players = useSettings((s) => s.recentAccounts)
-  const set = useSettings((s) => s.set)
+  const recent = useSettings((s) => s.recentAccounts)
+  const players = useMemo(() => [...PROFILES.map((p) => p.account), ...recent.filter((a) => !profileOf(a))], [recent])
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLDivElement>(null)
@@ -83,7 +85,7 @@ function PlayerSwitch() {
   }, [open])
   if (players.length < 2) return null
   const pick = (a: Account) => {
-    set({ account: a })
+    choosePlayer(a)
     setOpen(false)
     navigate(gamesUrl(a))
   }
@@ -113,7 +115,7 @@ function PlayerSwitch() {
                 data-active={active ? 1 : 0}
                 onClick={() => pick(a)}
               >
-                <span className="player-ava">{a.username.slice(0, 1).toUpperCase()}</span>
+                <PlayerMedal account={a} size={26} />
                 <span className="player-name">{a.username}</span>
                 <span className="player-site">{a.site === 'lichess' ? 'lichess' : 'chess.com'}</span>
               </button>
@@ -153,11 +155,16 @@ export function Shell() {
         <Link to="/" className="nav-logo" style={{ height: 'auto', padding: 0 }}>
           <Logo />
         </Link>
-        <button className="key icon-btn" style={{ width: 40, height: 40 }} onClick={() => setMobileOpen(true)} aria-label="Toggle navigation">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden>
-            <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
-          </svg>
-        </button>
+        <div className="topbar-actions">
+          <Link to="/players" className="player-badge" aria-label={account ? `Playing as ${account.username}. Change player` : 'Choose who is playing'}>
+            <PlayerMedal account={account} size={36} />
+          </Link>
+          <button className="key icon-btn" style={{ width: 40, height: 40 }} onClick={() => setMobileOpen(true)} aria-label="Toggle navigation">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden>
+              <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
       </header>
       <button className="key icon-btn nav-collapse" onClick={() => s.set({ navCollapsed: !s.navCollapsed })} aria-label="Collapse navigation">
         <ChevronsLeft size={18} />

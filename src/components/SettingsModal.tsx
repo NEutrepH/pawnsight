@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BOARD_THEMES, NAME_PRESETS, PIECE_SETS, QUALITY_ORDER, qualityNames, useSettings, type BoardTheme, type NamePreset, type PieceSet } from '../lib/store'
 import { QualityIcon, QUALITY_INK } from './QualityIcon'
-import { Bolt, Close, Flag, Flip, Pencil, Refresh, Search, Share, Volume, ArrowRight, Eye } from './Icons'
+import { Bolt, Close, Flag, Flip, Pencil, Refresh, Search, Share, Volume, ArrowRight, Eye, Users } from './Icons'
 
 type Section = 'game' | 'review' | 'style'
 
@@ -69,6 +69,10 @@ export function SettingsModal(props: {
             <button className="set-row" onClick={props.onShare}>
               <Share /> <span className="grow">Share</span>
             </button>
+            <div className="set-row">
+              <Users size={14} /> <span className="grow">Ask who's playing when the app opens</span>
+              <Toggle label="Ask who's playing when the app opens" on={s.askWho} onChange={(v) => s.set({ askWho: v })} />
+            </div>
           </div>
         )}
 

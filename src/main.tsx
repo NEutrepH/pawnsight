@@ -12,6 +12,7 @@ import { Shell } from './components/Shell'
 import { HomePage, ImportPage, AnalysisBoardPage } from './pages/HomePage'
 import { GamesPage } from './pages/GamesPage'
 import { GameReviewPage } from './pages/GameReviewPage'
+import { PlayersPage } from './pages/PlayersPage'
 import { useReview } from './lib/review'
 
 if (import.meta.env.DEV) (window as unknown as { __review: typeof useReview }).__review = useReview
@@ -20,6 +21,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/+$/, '') || undefined}>
       <Routes>
+        <Route path="/players" element={<PlayersPage />} />
         <Route element={<Shell />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/games" element={<GamesPage />} />

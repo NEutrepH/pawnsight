@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import type { GameRecord } from '../lib/types'
 import { fetchGames, outcomeFor } from '../lib/sources'
 import { analysisSummary, saveGame, type AnalysisSummary } from '../lib/db'
 import { speedLabel, timeControlLabel } from '../lib/chess'
-import { gamesUrl, useSettings, type Account } from '../lib/store'
+import { gamesUrl, playerKey, samePlayer, useSettings, type Account } from '../lib/store'
+import { markPicked, profileOf } from '../lib/players'
 import { CoachAvatar } from '../components/CoachAvatar'
+import { PlayerMedal } from '../components/PlayerMedal'
 import { ChevronDown, Filter, Plus, Refresh } from '../components/Icons'
 
 const cache = new Map<string, { at: number; games: GameRecord[] }>()
@@ -54,7 +56,7 @@ export function ConnectForm({ compact = false }: { compact?: boolean }) {
         e.preventDefault()
         const u = name.trim()
         if (!u) return
-        navigate(gamesUrl({ site, username: u }))
+        navigate(gamesUrl({ site, username: u }), { state: { pick: true } })
       }}
     >
       <div className="radio-row">
@@ -78,6 +80,7 @@ export function ConnectForm({ compact = false }: { compact?: boolean }) {
 export function GamesPage() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
+  const loc = useLocation()
   const settings = useSettings()
   const username = params.get('username')?.trim() ?? ''
   const site = (params.get('site') === 'lichess' ? 'lichess' : 'chesscom') as Account['site']
@@ -103,11 +106,17 @@ export function GamesPage() {
       const list = await fetchGames(site, username)
       cache.set(key, { at: Date.now(), games: list })
       setGames(list)
-      const acc = { site, username: list[0] ? (list[0].white.name.toLowerCase() === username.toLowerCase() ? list[0].white.name : list[0].black.name) : username }
-      settings.set({
-        account: acc,
-        recentAccounts: [acc, ...settings.recentAccounts.filter((a) => a.username.toLowerCase() !== acc.username.toLowerCase())].slice(0, 5),
-      })
+      const first = list[0]
+      const mine = first ? (first.white.name.toLowerCase() === username.toLowerCase() ? first.white : first.black) : undefined
+      const acc = { site, username: mine?.name ?? username }
+      const s = useSettings.getState()
+      // once one of the two players is active, opening someone else's games is just browsing
+      const pick = (loc.state as { pick?: boolean } | null)?.pick === true
+      if (pick || !profileOf(s.account)) {
+        s.set({ account: acc, recentAccounts: [acc, ...s.recentAccounts.filter((a) => !samePlayer(a, acc))].slice(0, 5) })
+        if (pick) markPicked()
+      }
+      if (first && mine?.elo) s.set({ playerInfo: { ...s.playerInfo, [playerKey(acc)]: { elo: mine.elo, speed: speedLabel(first.timeControl) } } })
     } catch (e) {
       setError((e as Error).message === 'Player not found' ? `No ${site === 'lichess' ? 'lichess' : 'chess.com'} player called “${username}”.` : `Could not load games: ${(e as Error).message}`)
       setGames([])
@@ -193,9 +202,13 @@ export function GamesPage() {
 
         <div className="acct-card-wrap">
           <button className="acct-card" onClick={() => setMenu(!menu)} aria-expanded={menu}>
-            <span className="rt-ava" style={{ width: 36, height: 36, fontSize: 15, borderRadius: 8 }}>
-              {username.slice(0, 1).toUpperCase()}
-            </span>
+            {profileOf({ site, username }) ? (
+              <PlayerMedal account={{ site, username }} size={36} />
+            ) : (
+              <span className="rt-ava" style={{ width: 36, height: 36, fontSize: 15, borderRadius: 8 }}>
+                {username.slice(0, 1).toUpperCase()}
+              </span>
+            )}
             <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', minWidth: 0 }}>
               <span style={{ fontWeight: 700, fontSize: 15 }}>{me?.name ?? username}</span>
               <span style={{ fontSize: 12, color: 'var(--inkMeta)' }}>
@@ -212,6 +225,7 @@ export function GamesPage() {
                   key={a.site + a.username}
                   role="menuitem"
                   to={gamesUrl(a)}
+                  state={{ pick: true }}
                   onClick={() => setMenu(false)}
                 >
                   {a.username} <span style={{ color: 'var(--inkDim)', fontSize: 12 }}>{a.site === 'lichess' ? 'lichess' : 'chess.com'}</span>

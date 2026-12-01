@@ -91,6 +91,16 @@ export function samePlayer(a: Account, b: Account): boolean {
   return a.site === b.site && a.username.toLowerCase() === b.username.toLowerCase()
 }
 
+/** Storage key for whatever belongs to one player (day streak, lessons…). */
+export function playerKey(a?: Account): string {
+  return a ? `${a.site}:${a.username.toLowerCase()}` : 'guest'
+}
+
+export interface PlayerInfo {
+  elo?: number
+  speed?: string
+}
+
 export interface Settings {
   theme: 'dark' | 'light'
   navCollapsed: boolean
@@ -106,7 +116,13 @@ export interface Settings {
   muted: boolean
   account?: Account
   recentAccounts: Account[]
-  /** ISO dates (YYYY-MM-DD) on which a game was reviewed */
+  /** show the "Who's playing?" screen when the app is opened */
+  askWho: boolean
+  /** ISO dates (YYYY-MM-DD) on which a game was reviewed, per player (see playerKey) */
+  streaks: Record<string, string[]>
+  /** last rating seen for a player, shown on the "Who's playing?" screen */
+  playerInfo: Record<string, PlayerInfo>
+  /** streak kept before players existed; it goes to the first player who uses the site */
   streakDays: string[]
   set: (patch: Partial<Omit<Settings, 'set'>>) => void
 }
@@ -128,6 +144,9 @@ export const useSettings = create<Settings>()(
       muted: false,
       account: undefined,
       recentAccounts: [],
+      askWho: true,
+      streaks: {},
+      playerInfo: {},
       streakDays: [],
       set: (patch) => set(patch),
     }),
@@ -153,10 +172,29 @@ export function todayIso(d = new Date()): string {
   return `${y}-${m}-${day}`
 }
 
+const NO_DAYS: string[] = []
+
+/** Days on which the active player (or a guest) reviewed a game. */
+export function daysFor(s: Pick<Settings, 'account' | 'streaks' | 'streakDays'>): string[] {
+  if (!s.account) return s.streakDays
+  const own = s.streaks[playerKey(s.account)]
+  if (own) return own
+  // the streak kept before players existed belongs to the first player who uses the site
+  return Object.keys(s.streaks).length ? NO_DAYS : s.streakDays
+}
+
+export function useStreakDays(): string[] {
+  return useSettings(daysFor)
+}
+
 export function markStreakToday() {
   const s = useSettings.getState()
   const t = todayIso()
-  if (!s.streakDays.includes(t)) s.set({ streakDays: [...s.streakDays, t].slice(-400) })
+  const days = daysFor(s)
+  if (days.includes(t)) return
+  const next = [...days, t].slice(-400)
+  if (!s.account) s.set({ streakDays: next })
+  else s.set({ streaks: { ...s.streaks, [playerKey(s.account)]: next }, ...(days === s.streakDays ? { streakDays: [] } : {}) })
 }
 
 export function streakCount(days: string[]): number {
