@@ -14,6 +14,8 @@ import { CoachSays } from '../components/learn/CoachSays'
 import { MastersMoves } from '../components/learn/Wdl'
 import { ArrowLeft, Bulb, ChevronLeft, ChevronRight, Eye, Flip, JumpFirst, JumpLast, Undo } from '../components/Icons'
 import { Check } from './LessonsPage'
+import { TreeCards, treeState } from './TreePage'
+import { treeOfLine } from '../learn/trees'
 
 type Book = Awaited<ReturnType<typeof loadBook>>
 
@@ -169,7 +171,8 @@ function Explorer() {
 
 export function OpeningsPage() {
   const [params, setParams] = useSearchParams()
-  const tab = params.get('tab') === 'b' ? 'b' : params.get('tab') === 'explore' ? 'explore' : 'w'
+  const t = params.get('tab')
+  const tab = t === 'b' || t === 'explore' || t === 'tree' ? t : 'w'
   const { progress } = useMyProgress()
   useEffect(() => {
     document.title = `Ouvertures | ${APP_NAME}`
@@ -191,6 +194,7 @@ export function OpeningsPage() {
             [
               ['w', 'Avec les Blancs'],
               ['b', 'Avec les Noirs'],
+              ['tree', 'Parcours'],
               ['explore', 'Explorateur'],
             ] as const
           ).map(([k, label]) => (
@@ -221,6 +225,16 @@ export function OpeningsPage() {
             {GROUPS.filter((g) => g.side === 'b').map((g) => (
               <BlackGroup key={g.id} id={g.id} />
             ))}
+          </>
+        )}
+
+        {tab === 'tree' && (
+          <>
+            <p className="learn-muted learn-intro">
+              Apprends toute la théorie jusqu’au 8e coup environ : « s’il joue ça, je joue ça », avec ce que ton adversaire joue le plus souvent. Chaque ouverture est un parcours de 20 à 40
+              étapes : découvrir chaque ligne, la rejouer sans aide, des révisions mélangées et un examen final.
+            </p>
+            <TreeCards />
           </>
         )}
 
@@ -284,6 +298,8 @@ export function OpeningPage() {
   if (!line) return <Navigate to="/openings" replace />
 
   const p = progress.lines[line.id]
+  const tree = treeOfLine(line.id)
+  const treeSt = tree ? treeState(tree, progress.trees?.[tree.def.id]) : null
   const studyLast = ply > 0 ? { from: verbose[ply - 1].from, to: verbose[ply - 1].to } : undefined
   const train = mode === 'train'
   const startTraining = () => {
@@ -353,6 +369,15 @@ export function OpeningPage() {
           ) : (
             <>
               <p className="op-idea">{line.idea}</p>
+              {tree && treeSt && (
+                <Link to={`/openings/parcours/${tree.def.id}`} className="tr-promo">
+                  <span>
+                    <b>Parcours complet : {tree.leaves.length} lignes, {treeSt.total} étapes</b>
+                    <small>Toutes les réponses de ton adversaire jusqu’au 8e coup · {treeSt.n}/{treeSt.total} validées</small>
+                  </span>
+                  <ChevronRight size={16} />
+                </Link>
+              )}
               <div className="op-movelist" role="list">
                 {line.moves.map((san, i) => (
                   <button key={i} role="listitem" className="op-ply" data-on={ply === i + 1 ? 1 : 0} onClick={() => setPly(i + 1)}>

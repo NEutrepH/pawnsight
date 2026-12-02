@@ -76,6 +76,13 @@ device.
   Spanish, Scotch, King's Gambit, Vienna, early queen, London) with the plans,
   the traps, master statistics from the lichess explorer, a trainer that plays
   the other side, and an explorer. Content lives in `src/learn/openings.ts`.
+- **Parcours** (`/openings?tab=tree`, `/openings/parcours/:id`): an opening
+  tree up to about move 8, "if he plays this, play that", with how often each
+  reply is played at club level. Each tree is cut into 20 to 40 steps (discover
+  each line with arrows and notes, replay it alone without a mistake, mixed
+  reviews where the opponent picks replies by frequency, a final exam), plus a
+  tree browser and free practice. Trees live in `src/learn/trees.ts` (format
+  described in `src/learn/tree.ts`).
 - **Puzzles** (`/puzzles`): puzzles from lichess (free database, CC0) by theme
   and difficulty, with a puzzle rating per player.
 - Progress (lessons, lines learned, puzzle rating, day streak) is kept per

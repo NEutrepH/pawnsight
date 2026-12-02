@@ -17,6 +17,7 @@ import { PlayersPage } from './pages/PlayersPage'
 import { LessonPage, LessonsPage } from './pages/LessonsPage'
 import { OpeningPage, OpeningsPage } from './pages/OpeningsPage'
 import { PuzzlesPage } from './pages/PuzzlesPage'
+import { TreePage } from './pages/TreePage'
 import { useReview } from './lib/review'
 
 if (import.meta.env.DEV) (window as unknown as { __review: typeof useReview }).__review = useReview
@@ -36,6 +37,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/lessons/:id" element={<LessonPage />} />
           <Route path="/openings" element={<OpeningsPage />} />
           <Route path="/openings/:id" element={<OpeningPage />} />
+          <Route path="/openings/parcours/:id" element={<TreePage />} />
           <Route path="/puzzles" element={<PuzzlesPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

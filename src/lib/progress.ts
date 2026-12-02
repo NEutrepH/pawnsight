@@ -33,10 +33,21 @@ export interface LineProgress {
   at: number
 }
 
+export interface TreeProgress {
+  /** ids of the validated steps (see stepsOf in src/learn/tree.ts) */
+  done: string[]
+  /** last time the tree was practised */
+  at: number
+  /** lines played in free practice */
+  free?: number
+}
+
 export interface PlayerProgress {
   lessons: Record<string, LessonProgress>
   puzzles: PuzzleStats
   lines: Record<string, LineProgress>
+  /** opening trees ("parcours"); missing in progress saved before they existed */
+  trees?: Record<string, TreeProgress>
 }
 
 export const START_PUZZLE_RATING = 1000
@@ -48,6 +59,7 @@ export function emptyProgress(): PlayerProgress {
     lessons: {},
     puzzles: { rating: START_PUZZLE_RATING, played: 0, solved: 0, streak: 0, best: 0, recent: [] },
     lines: {},
+    trees: {},
   }
 }
 

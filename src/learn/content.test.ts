@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { Chess } from 'chess.js'
 import { COURSES } from './lessons'
 import { GROUPS, LINES } from './openings'
+import { TREES } from './trees'
+import { MIN_STEPS, isMine, stepsOf, type TNode } from './tree'
 
 /** Position each lesson step starts from. */
 function stepStarts() {
@@ -65,6 +67,31 @@ describe('openings are legal', () => {
     }
   })
 })
+
+describe('opening trees', () => {
+  for (const t of TREES)
+    it(t.def.id, () => {
+      expect(t.errors).toEqual([])
+      expect(stepsOf(t).length).toBeGreaterThanOrEqual(MIN_STEPS)
+      if (t.def.lineId) expect(LINES.some((l) => l.id === t.def.lineId && l.side === t.def.side)).toBe(true)
+    })
+})
+
+/** your moves in every tree, once each, with the position before them */
+export function treeAnswers() {
+  const out: { id: string; fen: string; san: string }[] = []
+  for (const t of TREES) {
+    const walk = (n: TNode, path: string[]) => {
+      for (const c of n.children) {
+        const p = [...path, c.san]
+        if (isMine(t.def.side, c)) out.push({ id: `${t.def.id}: ${p.join(' ')}`, fen: n.fen, san: c.san })
+        walk(c, p)
+      }
+    }
+    walk(t.root, [])
+  }
+  return out
+}
 
 /* ------------------------------------------------------------------
    ENGINE=1 npx vitest run src/learn: Stockfish checks every answer
@@ -182,5 +209,42 @@ describe.runIf(process.env.ENGINE)('engine agrees with the lessons', () => {
       expect(problems).toEqual([])
     },
     600_000,
+  )
+})
+
+describe.runIf(process.env.ENGINE)('engine agrees with the opening trees', () => {
+  it(
+    'checks every answer',
+    async () => {
+      let sf = new Uci()
+      const problems: string[] = []
+      try {
+        await sf.cmd('uci', 'uciok')
+        const only = process.env.TREE
+        for (const { id, fen, san } of treeAnswers()) {
+          if (only && !id.startsWith(only)) continue
+          try {
+            const top = await sf.analyse(fen, 18, 3)
+            const want = uciOf(fen, san)
+            let mine = top.find((t) => t.move === want)
+            if (!mine) mine = (await sf.analyse(fen, 18, 1, want))[0]
+            const best = top[0]
+            // an opening move only has to stay close to the best one
+            const ok = mine && (mine.value >= best.value - 50 || (best.value >= 250 && mine.value >= 200))
+            if (!ok) problems.push(`${id} = ${mine?.text}, best ${best.move} = ${best.text}`)
+          } catch (e) {
+            problems.push(`${id}: ${(e as Error).message}`)
+            sf.quit()
+            sf = new Uci()
+            await sf.cmd('uci', 'uciok')
+          }
+        }
+      } finally {
+        sf.quit()
+      }
+      console.log(['', 'TREE PROBLEMS', ...problems].join('\n'))
+      expect(problems).toEqual([])
+    },
+    1_800_000,
   )
 })
