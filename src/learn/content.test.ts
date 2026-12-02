@@ -242,7 +242,7 @@ describe.runIf(process.env.ENGINE)('engine agrees with the opening trees', () =>
       } finally {
         sf.quit()
       }
-      console.log(['', 'TREE PROBLEMS', ...problems].join('\n'))
+      process.stderr.write(['', 'TREE PROBLEMS', ...problems, ''].join('\n'))
       expect(problems).toEqual([])
     },
     1_800_000,

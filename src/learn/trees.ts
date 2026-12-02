@@ -750,6 +750,179 @@ export const TREE_DEFS: TreeDef[] = [
       },
     ],
   },
+
+  /* ================================================================ Gambit Dame (Blancs) */
+  {
+    id: 'gambit-dame',
+    name: 'Gambit Dame (accepté et refusé)',
+    side: 'w',
+    lineId: 'gambit-dame',
+    blurb: 'Ton répertoire avec 1.d4 d5 2.c4 : contre le Gambit Dame refusé (variante d’échange et attaque de minorité), contre le Gambit Dame accepté (e3 et Fxc4), contre la slave, et les pièges à connaître.',
+    lines: [
+      {
+        name: 'Refusé : la ligne principale',
+        moves: `d4 {Le pion prend le centre.}
+          d5@3 {Les Noirs bloquent ton pion.}
+          c4 {Le Gambit Dame : tu proposes le pion c4 pour détourner le pion d5 du centre. Ce n’est pas un vrai gambit : si les Noirs le prennent, tu le récupères presque toujours.}
+          e6@3 {Le Gambit Dame refusé, le plus joué : les Noirs soutiennent d5 avec un pion.}
+          Nc3 {Une pièce de plus sur d5.}
+          Nf6@3 {Le cavalier défend d5.}
+          cxd5 {La variante d’échange : tu fixes la structure de pions. Ton plan est simple et sera toujours le même.}
+          exd5@3 {Les Noirs reprennent avec le pion.}
+          Bg5 {Le fou cloue le cavalier f6, un défenseur de d5.}
+          Be7@3 {Le fou défait le clouage.}
+          e3 {Ouvre la route au fou f1.}
+          O-O
+          Bd3 {Le fou vise h7, le point faible du roque noir.}
+          Nbd7@2
+          Qc2 {La dame renforce la diagonale vers h7. Ensuite : Cge2 ou Cf3, roque, puis l’attaque de minorité b4-b5 pour affaiblir les pions noirs de l’aile dame.}`,
+      },
+      {
+        name: 'Refusé : 7...c6',
+        moves: `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3
+          c6@2 {Les Noirs consolident d5.}
+          Qc2 {Même idée : la dame et le fou visent h7. Plus tard, b4-b5 contre le pion c6.}`,
+      },
+      {
+        name: 'Refusé : 5...c6 et 6...Ff5',
+        moves: `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5
+          c6@2 {Les Noirs veulent sortir leur fou c8 en f5.}
+          e3
+          Bf5 {Ça a l’air actif, mais le fou va se faire attaquer.}
+          Qf3 {Attaque le fou f5 et met la pression sur f6 et d5.}
+          Bg6
+          Bxf6 {Tu prends le cavalier : après ...Dxf6 Dxf6 gxf6, les pions noirs sont abîmés.}`,
+      },
+      {
+        name: 'Refusé : 4...Cxd5',
+        moves: `d4 d5 c4 e6 Nc3 Nf6 cxd5
+          Nxd5@1 {Les Noirs reprennent avec le cavalier.}
+          e4 {Le cavalier s’en va : tu prends tout le centre avec gain de temps.}
+          Nxc3
+          bxc3 {Ton centre de pions c3-d4-e4 est superbe.}
+          c5 {Les Noirs attaquent ce centre.}
+          Nf3
+          cxd4
+          cxd4 {Tu gardes deux pions au centre. Si ...Fb4+, réponds Fd2.}`,
+      },
+      {
+        name: 'Refusé : 3...Fe7',
+        moves: `d4 d5 c4 e6 Nc3
+          Be7@1 {Les Noirs développent le fou avant le cavalier.}
+          Nf3
+          Nf6
+          Bf4 {Le fou se développe en f4, sur une belle diagonale.}
+          O-O
+          e3
+          c5 {Les Noirs libèrent leur jeu.}
+          dxc5
+          Bxc5
+          a3 {Prépare b4 avec gain de temps sur le fou, et garde le contrôle de b4.}`,
+      },
+      {
+        name: 'Accepté : 2...dxc4 3...Cf6',
+        moves: `d4 d5 c4
+          dxc4@2 {Le Gambit Dame accepté : les Noirs prennent le pion.}
+          e3 {Le plus simple : tu ouvres la diagonale de ton fou f1 pour reprendre en c4.}
+          Nf6@3
+          Bxc4 {Pion récupéré, et ton fou est actif.}
+          e6
+          Nf3
+          c5 {Les Noirs attaquent ton centre.}
+          O-O
+          a6 {Prépare ...b5 pour chasser ton fou.}
+          a4 {Empêche ...b5 : ton fou reste tranquille en c4.}
+          Nc6
+          Qe2 {La dame se développe et prépare Td1 face à la dame noire.}`,
+      },
+      {
+        name: 'Accepté : 3...e5',
+        moves: `d4 d5 c4 dxc4 e3
+          e5@2 {Les Noirs contre-attaquent tout de suite au centre.}
+          Bxc4 {Tu récupères ton pion.}
+          exd4
+          exd4 {Tu as un pion isolé en d4, mais tes pièces vont être très actives.}
+          Bb4+
+          Nc3
+          Nf6
+          Nf3
+          O-O
+          O-O {Ton roi est à l’abri et tes pièces sont actives.}`,
+      },
+      {
+        name: 'Piège : 3...b5',
+        moves: `d4 d5 c4 dxc4 e3
+          b5@x {L’erreur classique : les Noirs veulent garder le pion de plus.}
+          a4 {On attaque la chaîne de pions.}
+          c6 {Les Noirs défendent b5.}
+          axb5
+          cxb5
+          Qf3 {Fourchette ! La dame attaque la tour a8 par la grande diagonale, et le cavalier b8 ne peut pas tout couvrir : tu gagnes la tour ou une pièce.}`,
+      },
+      {
+        name: 'Slave : 4...dxc4',
+        moves: `d4 d5 c4
+          c6@2 {La défense slave : les Noirs soutiennent d5 sans enfermer leur fou c8.}
+          Nf3
+          Nf6@3
+          Nc3
+          dxc4@2 {Les Noirs prennent le pion et vont essayer de le garder avec ...b5.}
+          a4 {Empêche ...b5 : tu vas récupérer le pion.}
+          Bf5
+          e3
+          e6
+          Bxc4 {Pion récupéré.}
+          Bb4
+          O-O {Roque : prochaine étape, De2 puis e4 pour prendre le centre.}`,
+      },
+      {
+        name: 'Slave : 4...e6',
+        moves: `d4 d5 c4 c6 Nf3 Nf6 Nc3
+          e6@2 {La semi-slave : les Noirs sont très solides.}
+          e3
+          Nbd7
+          Qc2 {La dame prépare e4 et vise h7.}
+          Bd6
+          Bd3
+          O-O
+          O-O {Tout est développé : ensuite, e4 pour ouvrir le centre.}`,
+      },
+      {
+        name: 'Slave : 3...Ff5',
+        moves: `d4 d5 c4 c6 Nf3
+          Bf5@1 {Le fou sort tout de suite, mais il laisse b7 sans défense.}
+          cxd5
+          cxd5
+          Qb3 {La dame attaque le pion b7, que le fou f5 ne défend plus. Les Noirs doivent perdre du temps à le protéger.}`,
+      },
+      {
+        name: 'Si 2...Cf6',
+        moves: `d4 d5 c4
+          Nf6@1 {Les Noirs laissent leur pion d5 sans soutien.}
+          cxd5 {On prend.}
+          Nxd5
+          e4 {Le cavalier doit reculer : tu prends tout le centre.}
+          Nf6
+          Nc3 {Ton centre est solide et tu développes vite.}`,
+      },
+      {
+        name: 'Piège : le contre-gambit Albin',
+        moves: `d4 d5 c4
+          e5@x {Le contre-gambit Albin : un gambit piégeux pour les Noirs.}
+          dxe5 {On prend.}
+          d4 {Le pion gêne tes pièces.}
+          Nf3 {Le bon coup. Surtout pas e3?? : après ...Fb4+ Fd2 dxe3!, si Fxb4?? exf2+ Re2 fxg1=C+ !, les Noirs gagnent.}
+          Nc6
+          g3 {Le fou ira en g2, où il sera très fort.}
+          Be6
+          Nbd2 {Le cavalier attaque le pion d4 et soutient c4.}
+          Qd7
+          Bg2
+          O-O-O
+          O-O {Tu as un pion de plus et ton roi est à l’abri.}`,
+      },
+    ],
+  },
 ]
 
 export const TREES: BuiltTree[] = TREE_DEFS.map(buildTree)
