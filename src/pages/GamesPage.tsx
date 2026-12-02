@@ -8,7 +8,9 @@ import { gamesUrl, playerKey, samePlayer, useSettings, type Account } from '../l
 import { markPicked, profileOf } from '../lib/players'
 import { CoachAvatar } from '../components/CoachAvatar'
 import { PlayerMedal } from '../components/PlayerMedal'
-import { ChevronDown, Filter, Plus, Refresh } from '../components/Icons'
+import { ChevronDown, Filter, ObjLesson, ObjOpening, ObjPuzzle, Plus, Refresh } from '../components/Icons'
+import { LINE_LEARNED, useMyProgress } from '../lib/progress'
+import { ALL_LESSONS } from '../learn/lessons'
 
 const cache = new Map<string, { at: number; games: GameRecord[] }>()
 
@@ -82,6 +84,9 @@ export function GamesPage() {
   const navigate = useNavigate()
   const loc = useLocation()
   const settings = useSettings()
+  const { progress } = useMyProgress()
+  const lessonsDone = ALL_LESSONS.filter((x) => progress.lessons[x.lesson.id]?.done).length
+  const linesLearned = Object.values(progress.lines).filter((l) => l.clean >= LINE_LEARNED).length
   const username = params.get('username')?.trim() ?? ''
   const site = (params.get('site') === 'lichess' ? 'lichess' : 'chesscom') as Account['site']
   const [games, setGames] = useState<GameRecord[] | null>(null)
@@ -238,6 +243,32 @@ export function GamesPage() {
             </div>
           )}
         </div>
+
+        <nav className="learn-tiles" aria-label="Apprendre">
+          <Link to="/lessons" className="learn-tile">
+            <ObjLesson size={28} />
+            <span>
+              <b>Leçons</b>
+              <small>
+                {lessonsDone}/{ALL_LESSONS.length} terminées
+              </small>
+            </span>
+          </Link>
+          <Link to="/openings" className="learn-tile">
+            <ObjOpening size={28} />
+            <span>
+              <b>Ouvertures</b>
+              <small>{linesLearned ? `${linesLearned} maîtrisée${linesLearned > 1 ? 's' : ''}` : 'Blancs et Noirs'}</small>
+            </span>
+          </Link>
+          <Link to="/puzzles" className="learn-tile">
+            <ObjPuzzle size={28} />
+            <span>
+              <b>Puzzles</b>
+              <small>{progress.puzzles.played ? `Classement ${progress.puzzles.rating}` : 'À ton niveau'}</small>
+            </span>
+          </Link>
+        </nav>
 
         {lastTen.length > 0 && (
           <div className="results-strip" aria-label="Recent results">

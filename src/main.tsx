@@ -8,11 +8,15 @@ import './styles/base.css'
 import './styles/layout.css'
 import './styles/review.css'
 import './styles/pages.css'
+import './styles/learn.css'
 import { Shell } from './components/Shell'
 import { HomePage, ImportPage, AnalysisBoardPage } from './pages/HomePage'
 import { GamesPage } from './pages/GamesPage'
 import { GameReviewPage } from './pages/GameReviewPage'
 import { PlayersPage } from './pages/PlayersPage'
+import { LessonPage, LessonsPage } from './pages/LessonsPage'
+import { OpeningPage, OpeningsPage } from './pages/OpeningsPage'
+import { PuzzlesPage } from './pages/PuzzlesPage'
 import { useReview } from './lib/review'
 
 if (import.meta.env.DEV) (window as unknown as { __review: typeof useReview }).__review = useReview
@@ -28,6 +32,11 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/games/:id" element={<GameReviewPage />} />
           <Route path="/import" element={<ImportPage />} />
           <Route path="/analysis" element={<AnalysisBoardPage />} />
+          <Route path="/lessons" element={<LessonsPage />} />
+          <Route path="/lessons/:id" element={<LessonPage />} />
+          <Route path="/openings" element={<OpeningsPage />} />
+          <Route path="/openings/:id" element={<OpeningPage />} />
+          <Route path="/puzzles" element={<PuzzlesPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

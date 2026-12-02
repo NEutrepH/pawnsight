@@ -234,6 +234,25 @@ export const ObjPuzzle = ({ size = 32 }: { size?: number }) => (
   </svg>
 )
 
+export const ObjLesson = ({ size = 32 }: { size?: number }) => (
+  <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden>
+    <path d="M3.5 8.2c4.3-1.9 8.4-1.6 12.5 1.2v16.4c-4.1-2.6-8.2-2.9-12.5-1.1z" fill="#6cb4ee" />
+    <path d="M28.5 8.2c-4.3-1.9-8.4-1.6-12.5 1.2v16.4c4.1-2.6 8.2-2.9 12.5-1.1z" fill="#3d8bd0" />
+    <path d="M16 9.4v16.4" stroke="#245f94" strokeWidth="1.3" />
+    <path d="M20.5 8.6v7.6l2.1-1.5 2.1 1.5V8.2c-1.4-.2-2.8 0-4.2.4z" fill="#fbbf24" />
+  </svg>
+)
+
+export const ObjOpening = ({ size = 32 }: { size?: number }) => (
+  <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden>
+    <path d="M16 27V16M16 16 9 9.5M16 16l7-6.5M16 16V7.5" stroke="#6e8a45" strokeWidth="2.6" strokeLinecap="round" fill="none" />
+    <circle cx="16" cy="27" r="3" fill="#86a95a" />
+    <circle cx="9" cy="8.5" r="3.2" fill="#9fc06a" />
+    <circle cx="23" cy="8.5" r="3.2" fill="#9fc06a" />
+    <circle cx="16" cy="6" r="3.2" fill="#c3e08f" />
+  </svg>
+)
+
 export const ObjBoard = ({ size = 32 }: { size?: number }) => (
   <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden>
     <rect x="4" y="5" width="24" height="22" rx="3" fill="#2a8f81" />

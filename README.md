@@ -60,8 +60,33 @@ device.
   the side of whichever of the two is in the game.
 - **Phone app**: open the site in Safari, then Share → Add to Home Screen. It
   gets the Pawnsight icon and opens full screen on the players screen.
+- Lessons, openings and puzzles: see *Learning* below.
 - Analysis board, day streak, dark and light themes, phone layout, keyboard
   navigation (arrows, Home/End, `f` to flip).
+
+## Learning (in French)
+
+- **Leçons** (`/lessons`): 20 short lessons in 5 courses (basics, essential
+  mates, tactics, opening principles, endgames), in the style of chess.com:
+  the coach explains, then you solve positions on the board, with a hint,
+  the solution, and the opponent's replies played for you. Content lives in
+  `src/learn/lessons.ts`.
+- **Ouvertures** (`/openings`): the White openings worth knowing, and for Black
+  our advice against each White opening (1.e4, 1.d4, 1.c4, 1.Nf3, Italian,
+  Spanish, Scotch, King's Gambit, Vienna, early queen, London) with the plans,
+  the traps, master statistics from the lichess explorer, a trainer that plays
+  the other side, and an explorer. Content lives in `src/learn/openings.ts`.
+- **Puzzles** (`/puzzles`): puzzles from lichess (free database, CC0) by theme
+  and difficulty, with a puzzle rating per player.
+- Progress (lessons, lines learned, puzzle rating, day streak) is kept per
+  player on each device (`src/lib/progress.ts`, key = `playerKey(account)`).
+
+Checking the content after an edit:
+
+```bash
+npx vitest run src/learn            # every move is legal, mates are mates
+ENGINE=1 npx vitest run src/learn   # Stockfish agrees with every answer (about 1 min)
+```
 
 ## How the numbers are computed
 

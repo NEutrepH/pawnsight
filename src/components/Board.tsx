@@ -25,6 +25,8 @@ export interface BoardProps {
   badge?: { square: string; quality: Quality }
   /** square to highlight as a hint */
   hint?: string
+  /** squares to shade (lessons) */
+  squares?: string[]
   interactive?: boolean
   animate?: boolean
   onMove?: (uci: string) => void
@@ -35,6 +37,7 @@ const MK_CHECK = MARKER('mk-check')
 const MK_MATE = MARKER('mk-mate')
 const MK_LAST = MARKER('mk-last')
 const MK_HINT = { class: 'mk-hint', slice: 'markerCircle' }
+const MK_AREA = MARKER('mk-area')
 const ARROW: Record<BoardArrow['kind'], { class: string }> = {
   best: { class: 'arrow-best' },
   threat: { class: 'arrow-threat' },
@@ -136,9 +139,11 @@ export function Board(props: BoardProps) {
       b.addMarker(t, lm.from)
       b.addMarker(t, lm.to)
     }
+    for (const s of props.squares ?? []) b.addMarker(MK_AREA, s)
     if (props.check) b.addMarker(props.check.mate ? MK_MATE : MK_CHECK, props.check.square)
     if (props.hint) b.addMarker(MK_HINT, props.hint)
-  }, [lm?.from, lm?.to, lm?.quality, props.check?.square, props.check?.mate, props.hint, props.pieceFile])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lm?.from, lm?.to, lm?.quality, props.check?.square, props.check?.mate, props.hint, props.pieceFile, (props.squares ?? []).join()])
 
   // arrows
   const arrowKey = (props.arrows ?? []).map((a) => a.from + a.to + a.kind).join(',')

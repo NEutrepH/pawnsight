@@ -5,7 +5,7 @@ import { PROFILES, choosePlayer, profileOf } from '../lib/players'
 import { PlayerMedal } from './PlayerMedal'
 import { recentGames } from '../lib/db'
 import { ChevronRight, ChevronsLeft, Fire, Moon, Sun, User, Users } from './Icons'
-import { ObjBoard, ObjHome, ObjReport, ObjTools, ObjTrain } from './Icons'
+import { ObjBoard, ObjHome, ObjLesson, ObjOpening, ObjPuzzle, ObjReport, ObjTools, ObjTrain } from './Icons'
 import { QualityDefs } from './QualityIcon'
 
 export const APP_NAME = 'Pawnsight'
@@ -34,7 +34,7 @@ function StreakWidget() {
   })
   const set = new Set(days)
   return (
-    <div className="streak" title="Days in a row you reviewed at least one game">
+    <div className="streak" title="Days in a row with a game review, a lesson, a puzzle or an opening run">
       <div className="streak-top">
         <span className="streak-count" data-zero={n === 0 ? 1 : 0}>
           <Fire size={18} />
@@ -197,12 +197,9 @@ export function Shell() {
             {open.train && (
               <div className="nav-sub">
                 <NavLink to="/games">Game Review</NavLink>
-                <button disabled>
-                  Puzzles <span className="nav-soon">Soon</span>
-                </button>
-                <button disabled>
-                  Opening Trainer <span className="nav-soon">Soon</span>
-                </button>
+                <NavLink to="/puzzles">Puzzles</NavLink>
+                <NavLink to="/openings">Opening Trainer</NavLink>
+                <NavLink to="/lessons">Lessons</NavLink>
               </div>
             )}
             <button
@@ -225,6 +222,19 @@ export function Shell() {
             <NavLink to="/analysis" className="key nav-key" data-in-section={loc.pathname.startsWith('/analysis') ? 1 : 0}>
               <ObjBoard />
               <span className="nav-key-label">Analysis Board</span>
+            </NavLink>
+            <div className="nav-rule" />
+            <NavLink to="/lessons" className="key nav-key" data-in-section={loc.pathname.startsWith('/lessons') ? 1 : 0}>
+              <ObjLesson />
+              <span className="nav-key-label">Leçons</span>
+            </NavLink>
+            <NavLink to="/openings" className="key nav-key" data-in-section={loc.pathname.startsWith('/openings') ? 1 : 0}>
+              <ObjOpening />
+              <span className="nav-key-label">Ouvertures</span>
+            </NavLink>
+            <NavLink to="/puzzles" className="key nav-key" data-in-section={loc.pathname.startsWith('/puzzles') ? 1 : 0}>
+              <ObjPuzzle />
+              <span className="nav-key-label">Puzzles</span>
             </NavLink>
           </nav>
 
