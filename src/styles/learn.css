@@ -16,6 +16,15 @@
 [data-tone='purple'] {
   --tone: #a98bf0;
 }
+[data-tone='teal'] {
+  --tone: #2dd4bf;
+}
+[data-tone='orange'] {
+  --tone: #fb923c;
+}
+[data-tone='pink'] {
+  --tone: #f472b6;
+}
 
 .learn-inner {
   width: min(820px, 100%);

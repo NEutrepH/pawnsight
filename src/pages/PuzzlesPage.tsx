@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useChallenge, type ChallengeSpec } from '../lib/challenge'
 import { puzzleDelta, useMyProgress } from '../lib/progress'
 import { markStreakToday, useSettings } from '../lib/store'
@@ -14,7 +15,31 @@ interface ApiPuzzle {
   puzzle: { id: string; rating: number; plays: number; solution: string[]; themes: string[]; fen: string; lastMove: string; initialPly: number }
 }
 
-const THEMES = ['mix', 'mateIn1', 'mateIn2', 'mateIn3', 'fork', 'pin', 'skewer', 'discoveredAttack', 'hangingPiece', 'backRankMate', 'sacrifice', 'endgame', 'opening'] as const
+const THEMES = [
+  'mix',
+  'mateIn1',
+  'mateIn2',
+  'mateIn3',
+  'fork',
+  'pin',
+  'skewer',
+  'discoveredAttack',
+  'doubleCheck',
+  'hangingPiece',
+  'capturingDefender',
+  'deflection',
+  'attraction',
+  'trappedPiece',
+  'defensiveMove',
+  'backRankMate',
+  'smotheredMate',
+  'kingsideAttack',
+  'sacrifice',
+  'opening',
+  'endgame',
+  'pawnEndgame',
+  'rookEndgame',
+] as const
 type Theme = (typeof THEMES)[number]
 const LEVELS = ['auto', 'easiest', 'easier', 'normal', 'harder'] as const
 type Level = (typeof LEVELS)[number]
@@ -56,7 +81,9 @@ export function PuzzlesPage() {
   const { progress, update } = useMyProgress()
   const account = useSettings((s) => s.account)
   const stats = progress.puzzles
-  const [theme, setTheme] = useState<Theme>(() => readPref('pawnsight-puzzle-theme', THEMES, 'mix'))
+  const [params] = useSearchParams()
+  const asked = params.get('theme') as Theme | null
+  const [theme, setTheme] = useState<Theme>(() => (asked && THEMES.includes(asked) ? asked : readPref('pawnsight-puzzle-theme', THEMES, 'mix')))
   const [level, setLevel] = useState<Level>(() => readPref('pawnsight-puzzle-level', LEVELS, 'auto'))
   const [cur, setCur] = useState<ApiPuzzle | null>(null)
   const [loading, setLoading] = useState(false)

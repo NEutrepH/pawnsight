@@ -27,15 +27,17 @@ export interface Lesson {
   title: string
   summary: string
   side?: 'w' | 'b'
+  /** lichess puzzle theme to practise once the lesson is done */
+  practice?: string
   steps: LessonStep[]
 }
 
-export type Tone = 'green' | 'red' | 'blue' | 'amber' | 'purple'
+export type Tone = 'green' | 'red' | 'blue' | 'amber' | 'purple' | 'teal' | 'orange' | 'pink'
 
 export interface Course {
   id: string
   title: string
-  level: 'Débutant' | 'Intermédiaire'
+  level: 'Intermédiaire' | 'Avancé'
   blurb: string
   tone: Tone
   lessons: Lesson[]

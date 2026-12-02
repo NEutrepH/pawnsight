@@ -142,7 +142,7 @@ describe.runIf(process.env.ENGINE)('engine agrees with the lessons', () => {
       try {
         await sf.cmd('uci', 'uciok')
         for (const { id, fen, step } of stepStarts()) {
-          if (!step.line || step.free) continue
+          if (!step.line) continue
           // a mate in one is proven by chess.js above (any mate is accepted)
           if (step.mate && step.line.length === 1) continue
           process.stderr.write(`engine: ${id}\n`)
@@ -156,8 +156,13 @@ describe.runIf(process.env.ENGINE)('engine agrees with the lessons', () => {
               continue
             }
             const best = top[0]
-            const ok = mine.value >= best.value - 40 || (best.value > 90000 && mine.value > 90000)
+            // a "free" step demonstrates an idea: it only has to be a sound move
+            const margin = step.free ? 100 : 40
+            // two clearly winning moves (4 pawns or more, or mates) are both right
+            const decisive = (v: number) => v >= 400
+            const ok = mine.value >= best.value - margin || (decisive(best.value) && decisive(mine.value))
             if (!ok) problems.push(`${id}: ${step.line[0]} = ${mine.text}, best ${best.move} = ${best.text}`)
+            if (step.free) continue
             const alts = new Set((step.alt ?? []).map((a) => uciOf(fen, a)))
             const rivals = top.filter((t) => t.move !== want && !alts.has(t.move) && (t.value >= mine!.value - 40 || (mine!.value > 90000 && t.value > 90000)))
             if (rivals.length && !step.mate) notes.push(`${id}: ${step.line[0]} (${mine.text}) — also good: ${rivals.map((r) => `${r.move} ${r.text}`).join(', ')}`)

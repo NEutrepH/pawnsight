@@ -33,7 +33,8 @@ export function LessonsPage() {
         <header className="learn-head">
           <h1>Leçons</h1>
           <p>
-            Des leçons courtes, avec des exercices sur l’échiquier. Ta progression est enregistrée {account ? <>pour <b>{account.username}</b></> : 'sur cet appareil'}.
+            <b>Objectif 1500.</b> Méthode anti-gaffes, tactique, attaque, pièges d’ouverture, finales et stratégie, avec des exercices sur l’échiquier vérifiés par Stockfish. Ta progression est
+            enregistrée {account ? <>pour <b>{account.username}</b></> : 'sur cet appareil'}.
           </p>
         </header>
 
@@ -216,6 +217,11 @@ export function LessonPage() {
                     Leçon suivante : {next.lesson.title}
                   </Link>
                 ) : null}
+                {lesson.practice && (
+                  <Link className="key btn" to={`/puzzles?theme=${lesson.practice}`}>
+                    Puzzles sur ce thème
+                  </Link>
+                )}
                 <Link className="key btn" to="/lessons">
                   Toutes les leçons
                 </Link>
