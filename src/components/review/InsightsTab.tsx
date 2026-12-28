@@ -215,7 +215,7 @@ export function InsightsTab({ game, plies, analysis: an, you }: { game: GameReco
             })}
           </div>
         ) : (
-          <p style={{ margin: 0, fontSize: 13, color: 'var(--inkMeta)' }}>No sharp tactical chances came up for you in this game.</p>
+          <p style={{ margin: 0, fontSize: 14.5, color: 'var(--inkMeta)' }}>No sharp tactical chances came up for you in this game.</p>
         )}
       </section>
 
@@ -239,7 +239,7 @@ export function InsightsTab({ game, plies, analysis: an, you }: { game: GameReco
           <ObjBulb size={26} />
           <div className="ins-title">Accuracy per move</div>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8, fontSize: 12 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8, fontSize: 13.5 }}>
           <span className="legend">
             <i style={{ background: '#fbbf24' }} />
             {myName}

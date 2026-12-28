@@ -13,7 +13,8 @@ import { retryMove } from '../lib/retry'
 import { useLiveEngine } from '../lib/useLiveEngine'
 import { PROFILES } from '../lib/players'
 import { Board, type BoardArrow } from '../components/Board'
-import { EvalBar, MoveStrip, PlayersBar, useBoardSize } from '../components/BoardColumn'
+import { EVAL_COL, EvalBar, MoveStrip, PlayersBar, useBoardSize } from '../components/BoardColumn'
+import { PHONE, useMedia } from '../lib/boardSize'
 import { ReportTab } from '../components/review/ReportTab'
 import { AnalysisTab } from '../components/review/AnalysisTab'
 import { InsightsTab } from '../components/review/InsightsTab'
@@ -38,6 +39,7 @@ export function GameReviewPage() {
   const settings = useSettings()
   const [colEl, setColEl] = useState<HTMLDivElement | null>(null)
   const size = useBoardSize(colEl)
+  const phone = useMedia(PHONE)
   const [showSettings, setShowSettings] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
   const [hint, setHint] = useState(false)
@@ -245,12 +247,13 @@ export function GameReviewPage() {
         {game.white.name} vs {game.black.name} – Chess Game Analysis
       </h1>
       <div className="board-col" ref={setColEl}>
-        <div className="board-stack" style={{ width: size + 28 }}>
-          <div style={{ paddingLeft: 28 }}>
+        <div className="board-stack" style={{ width: phone ? size : size + EVAL_COL, ['--evalCol' as string]: phone ? '0px' : `${EVAL_COL}px` }}>
+          <div className="board-line">
             <PlayersBar game={game} plies={plies} ply={branch ? branch.root : ply} />
           </div>
+          {phone && <EvalBar score={barScore} height={size} flipped={orientation === 'b'} across />}
           <div className="board-row">
-            <EvalBar score={barScore} height={size} flipped={orientation === 'b'} />
+            {!phone && <EvalBar score={barScore} height={size} flipped={orientation === 'b'} />}
             <div
               className="board-wrap"
               data-in-branch={branch ? 1 : 0}
@@ -272,7 +275,7 @@ export function GameReviewPage() {
               />
             </div>
           </div>
-          <div style={{ paddingLeft: 28 }}>
+          <div className="board-line">
             <MoveStrip
               plies={plies}
               analysis={an?.plies}

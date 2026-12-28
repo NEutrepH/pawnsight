@@ -11,7 +11,7 @@ export function PlayerMedal({ account, size = 32 }: { account?: Account; size?: 
     <span className="medal" data-tone={p?.tone ?? 'plain'} style={{ width: size, height: size }} aria-hidden>
       {p ? (
         <svg className="medal-piece" viewBox="0 0 40 40">
-          <use href={`${asset(`vendor/cm/${pieceFile}`)}#${p.piece}`} />
+          <use href={`${asset(pieceFile)}#${p.piece}`} />
         </svg>
       ) : (
         <User size={Math.round(size * 0.46)} />

@@ -210,13 +210,13 @@ export function GamesPage() {
             {profileOf({ site, username }) ? (
               <PlayerMedal account={{ site, username }} size={36} />
             ) : (
-              <span className="rt-ava" style={{ width: 36, height: 36, fontSize: 15, borderRadius: 8 }}>
+              <span className="rt-ava" style={{ width: 36, height: 36, fontSize: 16, borderRadius: 8 }}>
                 {username.slice(0, 1).toUpperCase()}
               </span>
             )}
             <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', minWidth: 0 }}>
-              <span style={{ fontWeight: 700, fontSize: 15 }}>{me?.name ?? username}</span>
-              <span style={{ fontSize: 12, color: 'var(--inkMeta)' }}>
+              <span style={{ fontWeight: 700, fontSize: 16 }}>{me?.name ?? username}</span>
+              <span style={{ fontSize: 13.5, color: 'var(--inkMeta)' }}>
                 {site === 'lichess' ? 'lichess' : 'chess.com'}
                 {games?.[0] ? ` · ${speedLabel(games[0].timeControl)} ${me?.elo ?? ''}` : ''}
               </span>
@@ -233,7 +233,7 @@ export function GamesPage() {
                   state={{ pick: true }}
                   onClick={() => setMenu(false)}
                 >
-                  {a.username} <span style={{ color: 'var(--inkDim)', fontSize: 12 }}>{a.site === 'lichess' ? 'lichess' : 'chess.com'}</span>
+                  {a.username} <span style={{ color: 'var(--inkDim)', fontSize: 13.5 }}>{a.site === 'lichess' ? 'lichess' : 'chess.com'}</span>
                 </Link>
               ))}
               <div className="nav-rule" />
@@ -250,7 +250,7 @@ export function GamesPage() {
             <span>
               <b>Leçons</b>
               <small>
-                {lessonsDone}/{ALL_LESSONS.length} terminées
+                {lessonsDone}/{ALL_LESSONS.length} faites
               </small>
             </span>
           </Link>
@@ -333,7 +333,7 @@ export function GamesPage() {
                     <span className="game-ava">{opp.name.slice(0, 1).toUpperCase()}</span>
                     <span className="game-main">
                       <span className="game-opp">
-                        {opp.name} {opp.elo && <span className="num" style={{ color: 'var(--inkMeta)', fontSize: 12 }}>{opp.elo}</span>}
+                        {opp.name} {opp.elo && <span className="num" style={{ color: 'var(--inkMeta)', fontSize: 13.5 }}>{opp.elo}</span>}
                       </span>
                       <span className="game-meta">
                         <span>{timeControlLabel(g.timeControl) || speedLabel(g.timeControl)}</span>
@@ -342,7 +342,7 @@ export function GamesPage() {
                       </span>
                     </span>
                     {acc != null ? (
-                      <span className="rt-read" style={{ width: 64, height: 32, fontSize: 13.5 }}>
+                      <span className="rt-read" style={{ width: 64, height: 32, fontSize: 15 }}>
                         {acc.toFixed(2)}
                       </span>
                     ) : (

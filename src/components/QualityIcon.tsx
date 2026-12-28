@@ -15,19 +15,19 @@ export const QUALITY_COLOR: Record<Quality, string> = {
   forced: '#97b45e',
 }
 
-/** Text color used for counts and labels. */
+/** Text color used for counts and labels: brighter than the icons, set per theme in base.css. */
 export const QUALITY_INK: Record<Quality, string> = {
-  brilliant: '#26c2a3',
-  very_good: '#658ba7',
-  best: '#6e8a45',
-  excellent: '#6e8a45',
-  good: '#889961',
-  theoretical: '#ab7a42',
-  inaccuracy: '#eac069',
-  mistake: '#d88c39',
-  miss: '#ff6b6b',
-  blunder: '#c06b65',
-  forced: '#97b45e',
+  brilliant: 'var(--q-brilliant)',
+  very_good: 'var(--q-very_good)',
+  best: 'var(--q-best)',
+  excellent: 'var(--q-excellent)',
+  good: 'var(--q-good)',
+  theoretical: 'var(--q-theoretical)',
+  inaccuracy: 'var(--q-inaccuracy)',
+  mistake: 'var(--q-mistake)',
+  miss: 'var(--q-miss)',
+  blunder: 'var(--q-blunder)',
+  forced: 'var(--q-forced)',
 }
 
 /* scalloped "wax seal" outline in a 64x64 box */

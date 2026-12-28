@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { gamesUrl, samePlayer, streakCount, todayIso, useSettings, useStreakDays, type Account } from '../lib/store'
 import { PROFILES, choosePlayer, profileOf } from '../lib/players'
 import { PlayerMedal } from './PlayerMedal'
+import { TIGHT, useMedia } from '../lib/boardSize'
 import { recentGames } from '../lib/db'
 import { ChevronRight, ChevronsLeft, Fire, Moon, Sun, User, Users } from './Icons'
 import { ObjBoard, ObjHome, ObjLesson, ObjOpening, ObjPuzzle, ObjReport, ObjTools, ObjTrain } from './Icons'
@@ -133,11 +134,19 @@ export function Shell() {
   const navigate = useNavigate()
   const [open, setOpen] = useState<{ train: boolean; tools: boolean }>({ train: false, tools: false })
   const [mobileOpen, setMobileOpen] = useState(false)
+  // pages with a board: in a narrow window the menu folds by itself, so the board gets the room
+  const boardPage = /^\/(games\/|lessons\/|openings\/|puzzles)/.test(loc.pathname) || loc.search.includes('tab=explore')
+  const autoFold = useMedia(TIGHT) && boardPage
+  const [unfolded, setUnfolded] = useState(false)
+  const collapsed = autoFold ? !unfolded : s.navCollapsed
 
   useEffect(() => {
     document.documentElement.dataset.theme = s.theme
   }, [s.theme])
-  useEffect(() => setMobileOpen(false), [loc.pathname])
+  useEffect(() => {
+    setMobileOpen(false)
+    setUnfolded(false)
+  }, [loc.pathname])
 
   const inGames = loc.pathname.startsWith('/games')
   const inTools = loc.pathname.startsWith('/analysis') || loc.pathname.startsWith('/import')
@@ -149,7 +158,7 @@ export function Shell() {
 
   const account = s.account
   return (
-    <div className="shell" data-collapsed={s.navCollapsed ? 1 : 0} data-mobile-open={mobileOpen ? 1 : 0}>
+    <div className="shell" data-collapsed={collapsed ? 1 : 0} data-mobile-open={mobileOpen ? 1 : 0}>
       <QualityDefs />
       <header className="topbar">
         <Link to="/" className="nav-logo" style={{ height: 'auto', padding: 0 }}>
@@ -166,7 +175,11 @@ export function Shell() {
           </button>
         </div>
       </header>
-      <button className="key icon-btn nav-collapse" onClick={() => s.set({ navCollapsed: !s.navCollapsed })} aria-label="Collapse navigation">
+      <button
+        className="key icon-btn nav-collapse"
+        onClick={() => (autoFold ? setUnfolded(!unfolded) : s.set({ navCollapsed: !s.navCollapsed }))}
+        aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'}
+      >
         <ChevronsLeft size={18} />
       </button>
       <aside className="nav-rail" aria-label="Primary navigation" onClick={(e) => e.target === e.currentTarget && setMobileOpen(false)}>

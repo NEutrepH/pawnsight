@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { asset } from '../lib/base'
 import { BOARD_THEMES, NAME_PRESETS, PIECE_SETS, QUALITY_ORDER, qualityNames, useSettings, type BoardTheme, type NamePreset, type PieceSet } from '../lib/store'
 import { QualityIcon, QUALITY_INK } from './QualityIcon'
 import { Bolt, Close, Flag, Flip, Pencil, Refresh, Search, Share, Volume, ArrowRight, Eye, Users } from './Icons'
@@ -145,7 +146,7 @@ export function SettingsModal(props: {
                 {(Object.keys(PIECE_SETS) as PieceSet[]).map((k) => (
                   <button key={k} className="key radio-key" data-state={s.pieceSet === k ? 'selected' : undefined} onClick={() => s.set({ pieceSet: k })} aria-label={PIECE_SETS[k].name}>
                     <svg viewBox="0 0 40 40" width="26" height="26" aria-hidden>
-                      <use href={`/vendor/cm/${PIECE_SETS[k].file}#wn`} />
+                      <use href={`${asset(PIECE_SETS[k].file)}#wn`} />
                     </svg>
                     {PIECE_SETS[k].name}
                   </button>

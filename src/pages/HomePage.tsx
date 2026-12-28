@@ -18,15 +18,15 @@ function GameCard({ g, sum }: { g: GameRecord; sum?: AnalysisSummary }) {
     <Link to={`/games/${g.id}`} className="recent-card">
       {fen && <MiniBoard fen={fen} size={88} />}
       <span style={{ display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0 }}>
-        <span style={{ fontWeight: 600, fontSize: 13.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        <span style={{ fontWeight: 600, fontSize: 15, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {g.white.name} vs {g.black.name}
         </span>
-        <span style={{ fontSize: 12, color: 'var(--inkMeta)' }}>
+        <span style={{ fontSize: 13.5, color: 'var(--inkMeta)' }}>
           {g.result} · {moveCount(g.pgn)} moves
         </span>
-        <span style={{ fontSize: 12, color: 'var(--inkDim)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{openingFromPgn(g.pgn)}</span>
+        <span style={{ fontSize: 13.5, color: 'var(--inkDim)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{openingFromPgn(g.pgn)}</span>
         {sum && (
-          <span className="num" style={{ fontSize: 12, color: 'var(--amberText)' }}>
+          <span className="num" style={{ fontSize: 13.5, color: 'var(--amberText)' }}>
             {sum.accuracy.w.toFixed(1)} · {sum.accuracy.b.toFixed(1)}
           </span>
         )}
@@ -57,7 +57,7 @@ export function PgnImport() {
       style={{ display: 'flex', flexDirection: 'column', gap: 10 }}
     >
       <textarea className="input" rows={7} value={pgn} onChange={(e) => setPgn(e.target.value)} placeholder={'[Event "Casual game"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 ...'} aria-label="PGN" spellCheck={false} />
-      {error && <span style={{ color: 'var(--danger)', fontSize: 13 }}>{error}</span>}
+      {error && <span style={{ color: 'var(--danger)', fontSize: 14.5 }}>{error}</span>}
       <button className="key btn" data-tone="primary" type="submit" disabled={!pgn.trim()} style={{ alignSelf: 'flex-start' }}>
         Review this game
       </button>

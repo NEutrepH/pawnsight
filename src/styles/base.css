@@ -8,9 +8,9 @@
   --edgeHi: #434343;
   --sole: #080808;
   --ink: #ffffff;
-  --inkBody: #d4d4d4;
-  --inkMeta: #a3a3a3;
-  --inkDim: #8f8f8f;
+  --inkBody: #ebebeb;
+  --inkMeta: #c6c6c6;
+  --inkDim: #adadad;
   --well: #131313;
   --wellEdge: #1a1a1a;
   --amber: #fbbf24;
@@ -58,17 +58,17 @@
   --balloonInk: #262626;
 
   /* move qualities */
-  --q-brilliant: #26c2a3;
-  --q-very_good: #658ba7;
-  --q-best: #6e8a45;
-  --q-excellent: #6e8a45;
-  --q-good: #889961;
-  --q-theoretical: #ab7a42;
-  --q-inaccuracy: #eac069;
-  --q-mistake: #d88c39;
-  --q-miss: #ff6b6b;
-  --q-blunder: #c06b65;
-  --q-forced: #97b45e;
+  --q-brilliant: #2fe0bd;
+  --q-very_good: #8ec5ea;
+  --q-best: #a3cc63;
+  --q-excellent: #a3cc63;
+  --q-good: #bccf8e;
+  --q-theoretical: #dba862;
+  --q-inaccuracy: #f3cf7a;
+  --q-mistake: #f0a24c;
+  --q-miss: #ff8585;
+  --q-blunder: #f0877f;
+  --q-forced: #b5d577;
 
   color-scheme: dark;
 }
@@ -80,9 +80,20 @@ html[data-theme='light'] {
   --edgeHi: #cbc3b0;
   --sole: #b8b09c;
   --ink: #1c1917;
-  --inkBody: #3f3a33;
-  --inkMeta: #6b645a;
-  --inkDim: #847c70;
+  --inkBody: #2a2621;
+  --inkMeta: #4d473d;
+  --inkDim: #655d51;
+  --q-brilliant: #0c7a65;
+  --q-very_good: #34617f;
+  --q-best: #4d6a26;
+  --q-excellent: #4d6a26;
+  --q-good: #566632;
+  --q-theoretical: #7e511d;
+  --q-inaccuracy: #876000;
+  --q-mistake: #9a5308;
+  --q-miss: #bb2f2f;
+  --q-blunder: #97362f;
+  --q-forced: #527024;
   --well: #e7e1d3;
   --wellEdge: #ddd6c6;
   --amberInk: #2a1c00;
@@ -117,7 +128,7 @@ body {
   background: var(--panel);
   color: var(--ink);
   font-family: var(--ui);
-  font-size: 15px;
+  font-size: 16px;
   line-height: var(--leadBody);
   -webkit-font-smoothing: antialiased;
 }
@@ -204,7 +215,7 @@ svg {
   align-items: center;
   margin: 0;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   line-height: var(--leadFlat);
   text-align: left;
@@ -269,6 +280,13 @@ svg {
   --kInk: var(--amberInk);
   --kInkHi: var(--amberInk);
 }
+/* waiting for something (an exercise to solve, an analysis to finish): it must not look ready */
+.key[data-tone='primary']:disabled {
+  --kFace: var(--socket);
+  --kEdge: var(--socketEdge);
+  --kSole: var(--ground);
+  --kInk: var(--inkDim);
+}
 .key[data-tone='quiet'] {
   --kFace: #101010;
   --kFaceHi: #181818;
@@ -294,7 +312,7 @@ svg {
 .btn[data-size='sm'] {
   gap: 6px;
   padding: 7px 12px;
-  font-size: 13.5px;
+  font-size: 15px;
   border-radius: var(--radKeySm);
 }
 .btn[data-full='1'] {
@@ -321,7 +339,7 @@ svg {
   border-radius: var(--radRead);
   background: var(--well);
   box-shadow: var(--cutShadow);
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: var(--leadBody);
   color: var(--inkBody);
@@ -335,7 +353,7 @@ svg {
   border-radius: var(--radRead);
   background: var(--amber);
   color: var(--amberInk);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.02em;
   line-height: var(--leadFlat);
@@ -350,7 +368,7 @@ svg {
   background: var(--amberWell);
   color: var(--amberText);
   font-family: var(--mono);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -371,7 +389,7 @@ svg {
   background: var(--panel);
   border: 1px solid var(--edge);
   border-radius: var(--radRead);
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: var(--leadBody);
   font-weight: 500;
   color: var(--inkBody);

@@ -2,11 +2,13 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { Quality } from './types'
 
-export type BoardTheme = 'green' | 'grey' | 'blue' | 'lightwood' | 'darkwood' | 'darkblue'
+export type BoardTheme = 'brightblue' | 'green' | 'grey' | 'blue' | 'lightwood' | 'darkwood' | 'darkblue'
 export type PieceSet = 'staunty' | 'standard'
 export type NamePreset = 'fun' | 'common' | 'custom'
 
 export const BOARD_THEMES: Record<BoardTheme, { name: string; light: string; dark: string }> = {
+  // the default: mid-tone squares, so that both colours of pieces stand out
+  brightblue: { name: 'Bright Blue', light: '#e9eef7', dark: '#6c8dbd' },
   green: { name: 'Green', light: '#eeeed2', dark: '#769656' },
   grey: { name: 'Grey', light: '#efefef', dark: '#b0b0b0' },
   blue: { name: 'Blue', light: '#e8ebef', dark: '#4b7399' },
@@ -15,6 +17,7 @@ export const BOARD_THEMES: Record<BoardTheme, { name: string; light: string; dar
   darkblue: { name: 'Dark Blue', light: '#e0e0e8', dark: '#3c465a' },
 }
 
+/** Outlined sprites made by tools/outline-pieces.mjs (paths inside public/). */
 export const PIECE_SETS: Record<PieceSet, { name: string; file: string }> = {
   staunty: { name: 'Staunty', file: 'pieces/staunty.svg' },
   standard: { name: 'Standard', file: 'pieces/standard.svg' },
@@ -132,7 +135,7 @@ export const useSettings = create<Settings>()(
     (set) => ({
       theme: 'dark',
       navCollapsed: false,
-      boardTheme: 'darkblue',
+      boardTheme: 'brightblue',
       pieceSet: 'staunty',
       namePreset: 'fun',
       customNames: {},
@@ -150,7 +153,15 @@ export const useSettings = create<Settings>()(
       streakDays: [],
       set: (patch) => set(patch),
     }),
-    { name: 'pawnsight-settings', version: 1 },
+    {
+      name: 'pawnsight-settings',
+      version: 2,
+      // version 2 made the default board brighter: devices still on the old default follow
+      migrate: (saved, version) => {
+        const s = saved as Settings
+        return version < 2 && s.boardTheme === 'darkblue' ? { ...s, boardTheme: 'brightblue' } : s
+      },
+    },
   ),
 )
 

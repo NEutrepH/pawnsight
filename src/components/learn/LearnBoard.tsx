@@ -1,31 +1,18 @@
-import { useLayoutEffect, useState } from 'react'
+import { useState } from 'react'
 import { Board, type BoardArrow } from '../Board'
 import { BOARD_THEMES, PIECE_SETS, useSettings } from '../../lib/store'
 import type { Color, Quality } from '../../lib/types'
 import { checkOf } from '../../learn/fr'
+import { PHONE, phoneRoom, useFittedBoard } from '../../lib/boardSize'
 
 /** Board size for the learning pages: as wide as its column, as tall as the window allows. */
 function useLearnSize(el: HTMLDivElement | null): number {
-  const [size, setSize] = useState(480)
-  useLayoutEffect(() => {
-    if (!el) return
-    const compute = () => {
-      const phone = window.innerWidth < 900
-      const w = el.clientWidth
-      const h = phone ? Infinity : window.innerHeight - 120
-      const s = Math.min(w, h, 680)
-      setSize(Math.max(240, Math.floor(s / 8) * 8))
-    }
-    compute()
-    const ro = new ResizeObserver(compute)
-    ro.observe(el)
-    window.addEventListener('resize', compute)
-    return () => {
-      ro.disconnect()
-      window.removeEventListener('resize', compute)
-    }
-  }, [el])
-  return size
+  return useFittedBoard(el, (col) => {
+    if (window.matchMedia(PHONE).matches) return phoneRoom(col.clientWidth)
+    // the whole board stays visible under what comes above it (a line, or the tabs of the explorer)
+    const above = Math.min(col.getBoundingClientRect().top + window.scrollY, 160)
+    return Math.min(col.clientWidth, window.innerHeight - above - 12)
+  })
 }
 
 export interface LearnBoardProps {

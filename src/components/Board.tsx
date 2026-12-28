@@ -32,12 +32,17 @@ export interface BoardProps {
   onMove?: (uci: string) => void
 }
 
+/** element where cm-chessboard caches the piece sprite */
+const SPRITE_ID = 'cm-chessboard-sprite'
+
 const MARKER = (cls: string) => ({ class: cls, slice: 'markerSquare' })
 const MK_CHECK = MARKER('mk-check')
 const MK_MATE = MARKER('mk-mate')
 const MK_LAST = MARKER('mk-last')
 const MK_HINT = { class: 'mk-hint', slice: 'markerCircle' }
 const MK_AREA = MARKER('mk-area')
+/** square of the piece being moved */
+const MK_FROM = MARKER('mk-from')
 const ARROW: Record<BoardArrow['kind'], { class: string }> = {
   best: { class: 'arrow-best' },
   threat: { class: 'arrow-threat' },
@@ -64,6 +69,10 @@ export function Board(props: BoardProps) {
   // create / destroy
   useEffect(() => {
     if (!host.current) return
+    const pieces = asset(props.pieceFile)
+    // cm-chessboard keeps one sprite in the page: drop it when the piece set changed
+    const kept = document.getElementById(SPRITE_ID)
+    if (kept && kept.dataset.file !== pieces) kept.remove()
     const b = new Chessboard(host.current, {
       position: props.fen,
       orientation: props.orientation === 'b' ? COLOR.black : COLOR.white,
@@ -72,7 +81,7 @@ export function Board(props: BoardProps) {
         cssClass: 'pawnsight',
         showCoordinates: true,
         borderType: 'none',
-        pieces: { file: props.pieceFile },
+        pieces: { file: pieces },
         animationDuration: 180,
       },
       extensions: [
@@ -80,6 +89,8 @@ export function Board(props: BoardProps) {
         { class: Arrows, props: { headSize: 5.5, offsetTo: 0.42 } },
       ],
     })
+    const sprite = document.getElementById(SPRITE_ID)
+    if (sprite) sprite.dataset.file = pieces
     board.current = b
     b.enableMoveInput((event: any) => {
       switch (event.type) {
@@ -88,11 +99,14 @@ export function Board(props: BoardProps) {
           const chess = new Chess(fenRef.current)
           const moves = chess.moves({ square: event.squareFrom as Square, verbose: true })
           if (!moves.length) return false
+          event.chessboard.removeMarkers(MK_FROM)
+          event.chessboard.addMarker(MK_FROM, event.squareFrom)
           event.chessboard.addLegalMovesMarkers(moves)
           return true
         }
         case INPUT_EVENT_TYPE.validateMoveInput: {
           event.chessboard.removeLegalMovesMarkers()
+          event.chessboard.removeMarkers(MK_FROM)
           const chess = new Chess(fenRef.current)
           try {
             const m = chess.move({ from: event.squareFrom, to: event.squareTo, promotion: 'q' })
@@ -104,6 +118,7 @@ export function Board(props: BoardProps) {
         }
         case INPUT_EVENT_TYPE.moveInputCanceled:
           event.chessboard.removeLegalMovesMarkers()
+          event.chessboard.removeMarkers(MK_FROM)
           return true
       }
       return true
@@ -170,7 +185,7 @@ export function Board(props: BoardProps) {
 
   return (
     <>
-      <div ref={host} className="board-host" />
+      <div ref={host} className="board-host" style={{ ['--sq' as string]: `${sq}px` }} />
       <div className="board-overlay">
         {props.badge && badgeStyle && (
           <div key={props.badge.square + props.badge.quality + props.fen} className="board-badge" style={badgeStyle}>

@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "deploy": "bash tools/deploy.sh"
+    "deploy": "bash tools/deploy.sh",
+    "pieces": "node tools/outline-pieces.mjs"
   },
   "dependencies": {
     "chess.js": "^1.4.0",

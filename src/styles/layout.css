@@ -79,7 +79,7 @@
   width: 100%;
   gap: 11px;
   padding: 7px 12px;
-  font-size: 14.5px;
+  font-size: 15.5px;
   font-weight: 500;
   letter-spacing: -0.005em;
   border-radius: var(--radKey);
@@ -132,7 +132,7 @@
   border-radius: 8px;
   background: transparent;
   color: var(--inkBody);
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 500;
   text-align: left;
   cursor: pointer;
@@ -151,7 +151,7 @@
 }
 .nav-soon {
   margin-left: auto;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--inkDim);
   padding: 1px 6px;
@@ -167,7 +167,7 @@
   padding: 7px 0;
   border: 0;
   background: none;
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 500;
   color: var(--inkMeta);
   cursor: pointer;
@@ -215,7 +215,7 @@
 }
 .streak-label {
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 11.5px;
   letter-spacing: 0.22em;
   line-height: var(--leadFlat);
   text-transform: uppercase;
@@ -258,7 +258,7 @@
 }
 .streak-head {
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 11.5px;
   line-height: var(--leadFlat);
   color: var(--inkMeta);
 }
@@ -270,7 +270,7 @@
   justify-content: center;
   gap: 8px;
   padding: 9px 14px;
-  font-size: 13.5px;
+  font-size: 15px;
 }
 .acct-badge {
   position: absolute;
@@ -282,7 +282,7 @@
   border: 1px solid var(--amberLine);
   background: var(--well);
   color: var(--inkBody);
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 .foot-row {
@@ -302,7 +302,7 @@
   height: 32px;
   border-radius: var(--radKeySm);
   color: var(--inkMeta);
-  font-size: 12.5px;
+  font-size: 14px;
   white-space: nowrap;
   overflow: hidden;
 }
@@ -355,7 +355,7 @@
 }
 .player-menu-head {
   padding: 6px 8px 4px;
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -372,7 +372,7 @@
   background: none;
   color: var(--inkBody);
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   text-align: left;
   cursor: pointer;
 }
@@ -390,7 +390,7 @@
   border-radius: 7px;
   background: var(--well);
   border: 1px solid var(--wellEdge);
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 .player-item[data-active='1'] .player-ava {
@@ -406,7 +406,7 @@
   font-weight: 600;
 }
 .player-site {
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--inkDim);
 }
 

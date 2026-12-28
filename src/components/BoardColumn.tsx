@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import type { Color, GameRecord, Ply, PlyAnalysis, Score } from '../lib/types'
 import { formatClock, parseTimeControl } from '../lib/chess'
@@ -6,31 +6,22 @@ import { barLabel, winPercent } from '../lib/accuracy'
 import { QualityIcon } from './QualityIcon'
 import { ChevronLeft, ChevronRight, Crown, Undo } from './Icons'
 import type { Branch } from '../lib/review'
+import { PHONE, phoneRoom, useFittedBoard } from '../lib/boardSize'
 
 /* ------------------------------ sizing ------------------------------ */
 
+/** eval bar and its gap, on the left of the board (wide screens) */
+export const EVAL_COL = 32
+
 export function useBoardSize(el: HTMLDivElement | null): number {
-  const [size, setSize] = useState(560)
-  useLayoutEffect(() => {
-    if (!el) return
-    const compute = () => {
-      const stacked = window.innerWidth < 1100
-      const w = el.clientWidth - 28
-      const h = stacked ? Infinity : el.clientHeight - 100
-      let s = Math.min(w, h, stacked ? 720 : 2000)
-      s = Math.max(240, Math.floor(s / 8) * 8)
-      setSize(s)
-    }
-    compute()
-    const ro = new ResizeObserver(compute)
-    ro.observe(el)
-    window.addEventListener('resize', compute)
-    return () => {
-      ro.disconnect()
-      window.removeEventListener('resize', compute)
-    }
-  }, [el])
-  return size
+  return useFittedBoard(el, (col) => {
+    if (window.matchMedia(PHONE).matches) return phoneRoom(col.clientWidth)
+    const w = col.clientWidth - EVAL_COL
+    // board above the panel: names and board fit in the window, the moves come right after
+    if (window.innerWidth < 1100) return Math.min(w, window.innerHeight - 40)
+    // 84 = names, moves and gaps
+    return Math.min(w, col.clientHeight - 84)
+  })
 }
 
 /* ----------------------------- players ------------------------------ */
@@ -82,17 +73,17 @@ export function PlayersBar({ game, plies, ply }: { game: GameRecord; plies: Ply[
 
 /* ------------------------------ eval bar ----------------------------- */
 
-export function EvalBar({ score, height, flipped }: { score?: Score; height: number; flipped: boolean }) {
+export function EvalBar({ score, height, flipped, across = false }: { score?: Score; height: number; flipped: boolean; across?: boolean }) {
   const w = score ? winPercent(score) : 50
   // keep a sliver visible on both sides, like most eval bars
   const frac = score?.result ? w / 100 : Math.max(0.04, Math.min(0.96, w / 100))
   const whiteBetter = w >= 50
   const label = score ? barLabel(score) : ''
-  // label sits on the side of the player who is better
-  const side = whiteBetter !== flipped ? 'bottom' : 'top'
+  // label sits on the side of the player who is better; lying down, White is on the left like the names above
+  const side = across ? (whiteBetter ? 'left' : 'right') : whiteBetter !== flipped ? 'bottom' : 'top'
   return (
-    <div className="eval-bar" style={{ height }} data-flipped={flipped ? 1 : 0} aria-label={`Evaluation ${label}`}>
-      <div className="eval-fill" style={{ transform: `scaleY(${frac})` }} />
+    <div className="eval-bar" style={across ? undefined : { height }} data-across={across ? 1 : 0} data-flipped={flipped && !across ? 1 : 0} aria-label={`Evaluation ${label}`}>
+      <div className="eval-fill" style={{ transform: across ? `scaleX(${frac})` : `scaleY(${frac})` }} />
       <div className="eval-mid" />
       {label && (
         <span className="eval-label" data-side={side} data-ink={whiteBetter ? 'dark' : 'light'}>

@@ -184,10 +184,13 @@ export function OpeningsPage() {
       <div className="learn-inner learn-wide">
         <header className="learn-head">
           <h1>Ouvertures</h1>
-          <p>
-            Les ouvertures à connaître avec les Blancs, et pour les Noirs la meilleure réponse à chaque ouverture des Blancs. Étudie une ligne, puis entraîne-toi à la rejouer : {learned} ligne
-            {learned > 1 ? 's' : ''} maîtrisée{learned > 1 ? 's' : ''} sur {LINES.length}.
-          </p>
+          {/* the explorer keeps this height for its board */}
+          {tab !== 'explore' && (
+            <p>
+              Les ouvertures à connaître avec les Blancs, et pour les Noirs la meilleure réponse à chaque ouverture des Blancs. Étudie une ligne, puis entraîne-toi à la rejouer : {learned} ligne
+              {learned > 1 ? 's' : ''} maîtrisée{learned > 1 ? 's' : ''} sur {LINES.length}.
+            </p>
+          )}
         </header>
         <div className="radio-row learn-tabs" role="tablist">
           {(

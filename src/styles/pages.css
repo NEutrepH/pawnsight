@@ -41,7 +41,7 @@
   margin: 0;
   max-width: 52ch;
   color: var(--inkMeta);
-  font-size: 15px;
+  font-size: 16px;
 }
 .input {
   box-sizing: border-box;
@@ -49,7 +49,7 @@
   margin: 0;
   padding: 11px 13px;
   font-family: var(--ui);
-  font-size: 14.5px;
+  font-size: 15.5px;
   line-height: var(--leadBody);
   color: var(--ink);
   background: var(--well);
@@ -61,7 +61,7 @@
 }
 textarea.input {
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 14.5px;
 }
 .input:focus {
   border-color: var(--amberLine);
@@ -143,7 +143,7 @@ textarea.input {
   justify-content: space-between;
   padding: 9px 10px;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 15px;
 }
 .acct-menu a:hover {
   background: var(--panelHi);
@@ -167,14 +167,15 @@ textarea.input {
   background: #c0645e;
 }
 .games-actions {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 14px;
 }
 .games-actions .btn {
   --depth: 5px;
-  font-size: 13.5px;
+  flex: 1 1 auto;
+  font-size: 15px;
   padding: 10px 8px;
   white-space: nowrap;
 }
@@ -186,7 +187,7 @@ textarea.input {
   align-items: center;
   gap: 8px;
   padding: 0 6px 8px;
-  font-size: 13px;
+  font-size: 14.5px;
   color: var(--inkMeta);
 }
 .game-row {
@@ -248,7 +249,7 @@ textarea.input {
   background: var(--face);
   color: var(--inkMeta);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 14.5px;
 }
 .game-main {
   display: flex;
@@ -259,12 +260,12 @@ textarea.input {
 }
 .game-opp {
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
 }
 .game-meta {
   display: flex;
   gap: 10px;
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--inkMeta);
   white-space: nowrap;
   overflow: hidden;
@@ -388,7 +389,7 @@ textarea.input {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 500;
   color: var(--inkMeta);
 }
@@ -405,7 +406,7 @@ textarea.input {
   background: none;
   padding: 8px 12px;
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--inkMeta);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -413,4 +414,16 @@ textarea.input {
 }
 .who-other:hover {
   color: var(--ink);
+}
+
+/* phones: the opening gets its own line instead of being squeezed */
+@media (max-width: 520px) {
+  .game-meta {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+  .game-op {
+    order: 3;
+    flex: 1 0 100%;
+  }
 }

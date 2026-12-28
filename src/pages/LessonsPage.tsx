@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ALL_LESSONS, COURSES, findLesson, stepStarts } from '../learn/lessons'
+import type { Lesson } from '../learn/types'
 import { SIDE_FR, turnOf } from '../learn/fr'
 import { useChallenge, type ChallengeSpec } from '../lib/challenge'
 import { useMyProgress } from '../lib/progress'
@@ -15,6 +16,11 @@ export const Check = ({ size = 14 }: { size?: number }) => (
     <path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 )
+
+function exercises(l: Lesson): string {
+  const n = l.steps.filter((s) => s.line).length
+  return `${n} exercice${n > 1 ? 's' : ''}`
+}
 
 export function LessonsPage() {
   const { progress } = useMyProgress()
@@ -82,7 +88,7 @@ export function LessonsPage() {
                       <span className="lesson-text">
                         <b>{l.title}</b>
                         <small>
-                          {l.summary} · {l.steps.filter((s) => s.line).length} exercices
+                          {l.summary} · {exercises(l)}
                         </small>
                       </span>
                       <ChevronRight size={16} />

@@ -95,6 +95,16 @@ npx vitest run src/learn            # every move is legal, mates are mates
 ENGINE=1 npx vitest run src/learn   # Stockfish agrees with every answer (about 1 min)
 ```
 
+## Board and pieces
+
+- The pieces come from `public/pieces/`, made by `npm run pieces`. Outline widths, fills
+  and size are the `LOOK` constants at the top of `tools/outline-pieces.mjs`.
+- `src/lib/boardSize.ts` sizes every board: edge to edge under 900 px, otherwise the
+  height of the window. Between 900 and 1360 px the menu folds by itself on pages with a
+  board (its button opens it again), so the board keeps the room.
+- The default board is "Bright Blue", mid-tone squares on which both colours stand out.
+  The former "Dark Blue" is still in Settings → Style.
+
 ## How the numbers are computed
 
 - Win chance from centipawns: `50 + 50 * (2 / (1 + exp(-0.00368208 * cp)) - 1)`.
@@ -112,6 +122,9 @@ ENGINE=1 npx vitest run src/learn   # Stockfish agrees with every answer (about 
 - [Stockfish.js](https://github.com/nmrugg/stockfish.js) – GPL-3.0
 - [cm-chessboard](https://github.com/shaack/cm-chessboard) – MIT; "Staunty" pieces by
   sadsnake1, CC BY-NC-SA 4.0; standard pieces CC BY-SA 3.0
+  Both sets are **modified** here (`tools/outline-pieces.mjs`): white pieces outlined in
+  black, black pieces darker and outlined in white, Staunty drawn 8% bigger. The results
+  in `public/pieces/` keep the licence of the originals.
 - [chess.js](https://github.com/jhlywa/chess.js) – BSD-2-Clause
 - Opening names: [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) – CC0
 - Fonts: Onest, Syne, Spline Sans Mono (Google Fonts, OFL)

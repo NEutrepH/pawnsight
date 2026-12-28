@@ -21,7 +21,7 @@ export function MiniBoard({ fen, orientation = 'w', size = 96, highlight }: { fe
   const flip = orientation === 'b'
   const pos = (r: number, f: number) => ({ x: (flip ? 7 - f : f) * 40, y: (flip ? 7 - r : r) * 40 })
   const hl = new Set(highlight ?? [])
-  const sprite = asset(`vendor/cm/${pieceFile}`)
+  const sprite = asset(pieceFile)
   return (
     <svg viewBox="0 0 320 320" width={size} height={size} style={{ borderRadius: 6, display: 'block' }} aria-hidden>
       {Array.from({ length: 64 }, (_, i) => {

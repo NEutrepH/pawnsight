@@ -25,15 +25,15 @@ export function ProgressCard({ progress, onCancel }: { progress?: { done: number
           <i />
           <i />
         </span>
-        <div style={{ fontSize: 13.5, fontWeight: 600 }}>Analyzing with Stockfish 19</div>
-        <span className="num" style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--inkMeta)' }}>
+        <div style={{ fontSize: 15, fontWeight: 600 }}>Analyzing with Stockfish 19</div>
+        <span className="num" style={{ marginLeft: 'auto', fontSize: 13.5, color: 'var(--inkMeta)' }}>
           {progress ? `${Math.max(0, progress.done - 1)}/${progress.total - 1}` : ''}
         </span>
       </div>
       <div className="progress-track">
         <div className="progress-fill" style={{ width: `${pct}%` }} />
       </div>
-      <div style={{ display: 'flex', fontSize: 12, color: 'var(--inkMeta)' }}>
+      <div style={{ display: 'flex', fontSize: 13.5, color: 'var(--inkMeta)' }}>
         <span>Runs on your device, nothing is uploaded.</span>
         {onCancel && (
           <button className="quiet-text" style={{ marginLeft: 'auto', height: 'auto' }} onClick={onCancel}>
@@ -426,7 +426,7 @@ function Categories({
             <span className="tip-bubble">{tip}</span>
           </span>
         ) : (
-          <span style={{ color: 'var(--inkDim)', fontSize: 12 }}>—</span>
+          <span style={{ color: 'var(--inkDim)', fontSize: 13.5 }}>—</span>
         )}
       </div>
     )
@@ -444,7 +444,7 @@ function Categories({
         <ChevronDown size={16} />
       </button>
       {open && (
-        <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--inkMeta)', textAlign: 'center' }}>
+        <p style={{ margin: '4px 0 0', fontSize: 13.5, color: 'var(--inkMeta)', textAlign: 'center' }}>
           Category ratings start from your game rating and move after every game you review on this device.
         </p>
       )}
